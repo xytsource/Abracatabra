@@ -1,86 +1,140 @@
 # Abracatabra
 
-A local image-to-ICO converter with a pixel-art wizard cat.
+**A little magic for your icons.**  
+**Un poco de magia para tus iconos.**
 
-**Version 1.0.1 · Source-available · Noncommercial · @xytsource**
+An offline image-to-ICO converter powered by a grumpy pixel-art wizard cat.
+
+Conversor de imágenes a ICO sin conexión, acompañado de un gato mago gruñón en pixel art.
+
+**v1.0.1 · Windows · Source-available · Noncommercial**
+
+![Abracatabra v1.0.1 — image loaded and six ICO resolutions previewed](docs/preview.webp)
+
+[English](#english) · [Español](#español)
+
+---
 
 ## English
 
-- Load PNG, JPG, WEBP and BMP images; browse or drag and drop one file.
-- Select 16, 32, 48, 64, 128 and 256 px; export one multi-resolution icon.
-- Fit the whole image onto a centered square canvas with transparent padding.
-- Crop a 1:1 square manually: drag the image, zoom with the wheel or slider (up to 1600%), and apply to refresh all previews. The original file is untouched.
-- Preview all generated sizes before exporting.
-- Switch between English and Spanish from the title bar; the last language is saved locally.
-- Process files locally, without telemetry or network requests.
-- Animated wizard cat with eight original poses, contextual messages and a live count of sizes included in the ICO.
+Abracatabra converts your images into a single ICO file containing multiple icon sizes. Choose what to include, adjust the framing, preview the result, and let the wizard do the rest.
 
-### Run on Windows
+### Features
 
-1. Install Python 3.12 x64, including the Python launcher.
-2. Extract the entire source ZIP.
-3. Double-click `SETUP.bat` once to create the virtual environment and download dependencies.
-4. Double-click `RUN.bat`.
+- PNG, JPG, WEBP and BMP input with drag and drop.
+- Six selectable icon sizes: 16, 32, 48, 64, 128 and 256 px.
+- One multi-resolution ICO file per conversion.
+- Fit mode preserves the whole image and aspect ratio, with transparent padding where needed.
+- Square crop editor with drag-to-position, wheel and slider zoom up to 1600%, and live previews after applying.
+- English and Spanish interface with a remembered language preference.
+- Original animated wizard cat with eight poses and contextual humor.
+- Offline conversion, without telemetry or network requests.
 
-Internet access is needed to download dependencies during setup, not for conversion.
+### Requirements
 
-### Language
+- Windows x64.
+- Python 3.12 x64 with the Python launcher (for running or building from source).
+- Internet access for initial dependency installation only.
 
-Use EN / ES in the title bar. The interface, crop editor, mascot messages, summaries and application errors update without restarting. Images and selected output sizes remain unchanged. Native file picker controls and system dialogs may follow the Windows language.
+The application uses Pillow and PySide6 Essentials.
 
-### Crop a non-square image
+### Run from source
 
-Load an image, click **Crop**, drag to position the subject, and zoom until it fills the square. Click **Apply crop** and then **Convert to ICO**. **Fit** switches back to the entire image; **Crop** reopens the last crop. **Reset** restores the centered crop. Escape or **Cancel** leaves the previous selection unchanged.
+Clone or download this repository and open the project folder:
 
-### Build a portable EXE
+1. Run `SETUP.bat` to install dependencies in the virtual environment.
+2. Run `RUN.bat`.
 
-Run `AUDIT_DEPENDENCIES.bat` to check the installed build dependencies against known vulnerability records (Internet required). Then run `BUILD_EXE.bat` to validate dependencies, run tests, build and smoke-test the packaged application, and generate a portable ZIP and SHA-256 checksum. Open `dist/Abracatabra/Abracatabra.exe` and keep the complete directory together. The archive includes portable instructions and a dependency and license-file inventory. Review findings and licensing before any public release.
+### Convert an image
 
-### Notes
+1. Drop an image into the application or select **Browse**.
+2. Select **Fit** to keep the entire image, or **Crop** to adjust a square composition.
+3. Use the mouse and zoom controls in the crop editor, then apply the crop.
+4. Select the icon resolutions you want to include.
+5. Click **Convert to ICO** and choose where to save the file.
 
-Input is limited to 64 MB and 32 megapixels. Animated images use their first frame. Original dimensions are not altered on disk. The previews show the selected icon resolutions scaled for the interface. The source image is not overwritten.
+Switch between EN and ES at any time without losing the current image or selected sizes.
 
-The v1.0.1 source retains the tested beta application behavior and changes the Windows packaging. Extract into a new directory so the earlier full PySide6 environment is not reused. See `QA.md` for validation scope and `DISTRIBUTION_CHECKLIST.md` before publishing Windows portable assets.
+### Build and test
+
+- Run `AUDIT_DEPENDENCIES.bat` to check for known dependency vulnerabilities.
+- Run `BUILD_EXE.bat` to test and compile the application.
+- The executable is generated at `dist/Abracatabra/Abracatabra.exe`. Keep its accompanying files together.
+- The build also creates a portable ZIP and its SHA-256 checksum.
+
+A portable build can run without Python on the target machine. Public binary distribution is pending the final third-party licensing review. See [distribution checklist](DISTRIBUTION_CHECKLIST.md), [QA](QA.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+### Limits
+
+Images are limited to 64 MB and 32 megapixels. Animated images use their first frame. The original image is not modified. Native system dialogs may follow the Windows language.
+
+---
 
 ## Español
 
-Conversor local de imágenes a ICO, con un gato mago pixel art.
+Abracatabra convierte tus imágenes en un único archivo ICO con múltiples resoluciones. Tú eliges los tamaños, ajustas el encuadre y revisas el resultado; el gato se encarga de la magia.
 
-- Imágenes PNG, JPG, WEBP y BMP mediante selección o arrastre.
-- Selección de 16, 32, 48, 64, 128 y 256 px para un ICO multirresolución.
-- Modo Fit: conserva toda la imagen, sus proporciones y transparencia.
-- Modo Crop: recorte cuadrado 1:1, desplazamiento con el mouse, zoom con rueda o deslizador (hasta 1600 %) y actualización de todas las vistas al aplicar.
-- Vista previa por resolución, mascota animada con ocho poses, mensajes de humor contextual y contador de tamaños incluidos en el ICO.
-- Selector EN/ES en la barra superior con cambio inmediato y preferencia guardada localmente.
-- Sin conexión a Internet durante la conversión, sin telemetría.
+### Características
 
-### Ejecutar en Windows
+- Compatibilidad con PNG, JPG, WEBP y BMP mediante selección o arrastre.
+- Seis resoluciones seleccionables: 16, 32, 48, 64, 128 y 256 px.
+- Un único archivo ICO multirresolución por conversión.
+- El modo Ajustar conserva la imagen completa, sus proporciones y transparencia.
+- Editor de recorte cuadrado con desplazamiento, zoom con rueda o deslizador de hasta 1600 % y actualización de vistas previas al aplicar.
+- Interfaz en inglés y español con preferencia de idioma guardada.
+- Gato mago animado original con ocho poses y humor contextual.
+- Conversión local, sin conexión a Internet ni telemetría.
 
-1. Instala Python 3.12 x64, incluyendo el launcher de Python.
-2. Descomprime el ZIP completo.
-3. Ejecuta `SETUP.bat` una vez para instalar las dependencias en el entorno virtual.
-4. Ejecuta `RUN.bat` para abrir la aplicación.
+### Requisitos
 
-### Idioma
+- Windows x64.
+- Python 3.12 x64 con el launcher de Python (para ejecutar o compilar desde el código fuente).
+- Conexión a Internet únicamente para la instalación inicial de dependencias.
 
-Usa EN / ES en la barra superior. Se traducen la interfaz, el editor de recorte, los mensajes del gato, el contador y los errores propios de la aplicación sin reiniciar. La imagen y las resoluciones seleccionadas permanecen intactas. Los controles nativos de selección de archivos y diálogos del sistema pueden seguir el idioma de Windows.
+La aplicación utiliza Pillow y PySide6 Essentials.
 
-### Recortar una imagen
+### Ejecutar desde el código fuente
 
-Carga una imagen y pulsa **Crop**. Arrastra la imagen para centrar el elemento deseado, amplíala con la rueda del mouse o el deslizador y pulsa **Apply crop**. Las seis previsualizaciones muestran el resultado; puedes convertirlo a ICO o volver al modo **Fit**. **Reset** centra el recorte nuevamente y **Cancel** conserva la selección anterior.
+Clona o descarga este repositorio y abre la carpeta del proyecto:
 
-### Crear EXE
+1. Ejecuta `SETUP.bat` para instalar las dependencias en el entorno virtual.
+2. Ejecuta `RUN.bat`.
 
-Ejecuta `AUDIT_DEPENDENCIES.bat` para revisar las dependencias instaladas frente a registros de vulnerabilidades conocidas (requiere Internet). Luego ejecuta `BUILD_EXE.bat`. Comprueba las dependencias, ejecuta pruebas, compila y prueba automáticamente el ejecutable y genera el ZIP portable junto con su SHA-256. Conserva completa la carpeta `dist/Abracatabra`. El ZIP incluye instrucciones y un inventario de versiones y avisos de licencias. Revisa los resultados y las licencias antes de publicar.
+### Convertir una imagen
 
-### Límites y estado
+1. Arrastra una imagen a la aplicación o pulsa **Explorar**.
+2. Selecciona **Ajustar** para conservarla completa o **Recortar** para definir un encuadre cuadrado.
+3. Ajusta la posición y el zoom en el editor y aplica el recorte.
+4. Selecciona las resoluciones que quieres incluir.
+5. Pulsa **Convertir a ICO** y elige dónde guardar el archivo.
 
-Imágenes de hasta 64 MB y 32 megapíxeles. Si están animadas, se utiliza el primer cuadro. La fuente no es modificada. La vista previa de los tamaños se adapta al espacio de la ventana.
+Cambia entre EN y ES en cualquier momento sin perder la imagen ni los tamaños seleccionados.
 
-La versión 1.0.1 conserva el comportamiento de la beta probada y cambia el empaquetado Windows. Descomprime en una carpeta nueva para no reutilizar el entorno completo anterior de PySide6. Consulta `QA.md` para conocer el alcance de las pruebas y `DISTRIBUTION_CHECKLIST.md` antes de publicar archivos portables de Windows.
+### Compilar y probar
+
+- Ejecuta `AUDIT_DEPENDENCIES.bat` para revisar vulnerabilidades conocidas en las dependencias.
+- Ejecuta `BUILD_EXE.bat` para probar y compilar la aplicación.
+- El ejecutable se genera en `dist/Abracatabra/Abracatabra.exe`. Conserva todos sus archivos juntos.
+- La compilación también genera un ZIP portable y su suma de comprobación SHA-256.
+
+El portable puede funcionar sin Python en el equipo de destino. La distribución pública del binario queda pendiente de la revisión definitiva de licencias de terceros. Consulta la [lista de distribución](DISTRIBUTION_CHECKLIST.md), las [pruebas QA](QA.md) y los [avisos de terceros](THIRD_PARTY_NOTICES.md).
+
+### Límites
+
+Imágenes de hasta 64 MB y 32 megapíxeles. Si están animadas, se utiliza el primer cuadro. La imagen original no se modifica. Los diálogos nativos del sistema pueden seguir el idioma de Windows.
+
+---
 
 ## License / Licencia
 
-The original application is source-available under [PolyForm Noncommercial 1.0.0](LICENSE). Use, changes and distribution are permitted under its terms; commercial licensing outside those terms requires separate authorization from the copyright holder. This is not an OSI-approved open-source license. See `NOTICE` and `THIRD_PARTY_NOTICES.md`.
+The original application is source-available under [PolyForm Noncommercial 1.0.0](LICENSE). Use, modification and distribution are permitted under its terms. Commercial use outside those terms requires separate authorization from the copyright holder. It is not an OSI-approved open-source license.
 
-La aplicación original se ofrece bajo [PolyForm Noncommercial 1.0.0](LICENSE). Se permiten el uso, las modificaciones y la distribución dentro de sus condiciones; los usos comerciales fuera de sus términos requieren autorización adicional del titular. No es una licencia de código abierto aprobada por la OSI. Consulta `NOTICE` y `THIRD_PARTY_NOTICES.md`. Las dependencias de terceros conservan sus propias licencias.
+La aplicación original se ofrece bajo [PolyForm Noncommercial 1.0.0](LICENSE). Se permiten el uso, la modificación y la distribución dentro de sus condiciones. Los usos comerciales fuera de esos términos requieren autorización adicional del titular. No es una licencia de código abierto aprobada por la OSI.
+
+Third-party components retain their own licenses and rights. / Los componentes de terceros mantienen sus propias licencias y derechos.
+
+See / Consulta [NOTICE](NOTICE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Changelog](CHANGELOG.md).
+
+---
+
+**@xytsource**
