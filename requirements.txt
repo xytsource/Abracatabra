@@ -1,0 +1,2 @@
+Pillow==13.0.0
+PySide6-Essentials==6.12.1

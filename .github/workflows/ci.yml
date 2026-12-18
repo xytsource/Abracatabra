@@ -1,0 +1,43 @@
+name: Windows CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test-build:
+    runs-on: windows-latest
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - run: python -m pip install "pip>=26.2"
+      - run: python -m pip install -r requirements-build.txt
+      - run: python -m pip check
+      - run: python -m tools.qt_bundle
+      - run: python -c "import PySide6; print(PySide6.__version__)"
+      - run: python -m unittest discover -s tests -v
+      - run: python main.py --self-test
+      - run: python -m PyInstaller --noconfirm --clean Abracatabra.spec
+      - name: Packaged executable smoke test
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath 'dist/Abracatabra/Abracatabra.exe' -ArgumentList '--self-test' -PassThru
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw 'Self-test timed out' }
+          if ($p.ExitCode -ne 0) { throw "Self-test failed: $($p.ExitCode)" }
+      - run: python -m tools.package_release
+  dependency-audit:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - run: python -m pip install "pip>=26.2"
+      - run: python -m pip install -r requirements-build.txt pip-audit
+      - run: python -m pip_audit --strict
