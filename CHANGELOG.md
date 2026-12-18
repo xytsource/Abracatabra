@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.2 — Native runtime and distribution review
+
+- Requires maintained standard CPython 3.14.11 or later 3.14.x for Windows builds and tests.
+- Excludes unused Qt networking, software OpenGL, OpenSSL DLLs and Python SSL/OpenSSL-hash extensions from the intended frozen runtime. Verifies actual PE imports and native-file inventory.
+- Does not bundle standalone Microsoft VC++ runtime DLLs; the official x64 Visual C++ Redistributable may be required on the destination PC.
+- Downloads and verifies official Qt Base, Qt SVG and PySide/Shiboken 6.12.1 upstream source archives; packages sources separately and extracts upstream license/attribution records.
+- Expands the packaged execution smoke test to all four supported image formats and the Python hash fallback.
+- Restores the bilingual README with the actual application screenshot. No changes to conversion behavior, user interface, crop logic, localization or artwork.
+- The Windows build and native inventory were verified from the owner’s candidate; resolved seven nonstandard upstream attribution records and recovered five additional notices without changing any executable or library. Final audit and distribution review remain required.
+
 ## 1.0.1 — Portable packaging review candidate
 
 - Restricted Qt installation to PySide6 Essentials and Shiboken6; pinned the versions observed in the owner’s 1.0.0 build.

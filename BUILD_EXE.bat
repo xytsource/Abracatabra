@@ -9,7 +9,7 @@ if errorlevel 1 goto failed
 if errorlevel 1 goto failed
 ".venv\Scripts\python.exe" -m pip check
 if errorlevel 1 goto failed
-".venv\Scripts\python.exe" -c "import PySide6; print('PySide6:', PySide6.__version__)"
+".venv\Scripts\python.exe" -c "import PySide6; from PySide6.QtCore import qVersion; assert qVersion() == '6.12.1'; print('PySide6 and Qt:', PySide6.__version__, qVersion())"
 if errorlevel 1 goto failed
 ".venv\Scripts\python.exe" -m unittest discover -s tests -v
 if errorlevel 1 goto failed
@@ -24,7 +24,8 @@ if errorlevel 1 goto failed
 if errorlevel 1 goto failed
 echo.
 echo Build complete: dist\Abracatabra\Abracatabra.exe
-echo Portable ZIP: dist\Abracatabra_v1.0.1_Windows_x64.zip
+echo Portable ZIP: dist\Abracatabra_v1.0.2_Windows_x64.zip
+echo Qt source bundle: dist\Abracatabra_v1.0.2_Qt_6.12.1_sources.zip
 pause
 exit /b 0
 :failed

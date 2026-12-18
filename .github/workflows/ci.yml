@@ -13,13 +13,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14.11"
           architecture: x64
       - run: python -m pip install "pip>=26.2"
       - run: python -m pip install -r requirements-build.txt
       - run: python -m pip check
+      - run: python -m tools.build_environment
       - run: python -m tools.qt_bundle
-      - run: python -c "import PySide6; print(PySide6.__version__)"
+      - run: python -c "import PySide6; from PySide6.QtCore import qVersion; assert qVersion() == '6.12.1'; print(PySide6.__version__, qVersion())"
       - run: python -m unittest discover -s tests -v
       - run: python main.py --self-test
       - run: python -m PyInstaller --noconfirm --clean Abracatabra.spec
@@ -36,7 +37,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.14.11"
           architecture: x64
       - run: python -m pip install "pip>=26.2"
       - run: python -m pip install -r requirements-build.txt pip-audit

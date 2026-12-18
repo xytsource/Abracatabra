@@ -172,11 +172,11 @@ class TestPackaging(unittest.TestCase):
             portable = root / "dist" / "Abracatabra"
             portable.mkdir(parents=True)
             (portable / "Abracatabra.exe").write_bytes(b"packaging fixture")
-            documents = ("PORTABLE_README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "DISTRIBUTION_CHECKLIST.md", "CHANGELOG.md")
+            documents = ("PORTABLE_README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "DISTRIBUTION_CHECKLIST.md", "CHANGELOG.md", "QT_SOURCE_AND_REPLACEMENT.md")
             source = Path(__file__).resolve().parents[1]
             for document in documents:
                 (root / document).write_bytes((source / document).read_bytes())
-            with patch.object(package_release, "ROOT", root), patch.object(package_release, "copy_dependency_metadata"), patch.object(package_release, "inventory_qt_bundle", return_value=[]), redirect_stdout(io.StringIO()):
+            with patch.object(package_release, "ROOT", root), patch.object(package_release, "copy_dependency_metadata"), patch.object(package_release, "inventory_qt_bundle", return_value=[]), patch.object(package_release, "inspect_native_bundle", return_value=[]), patch.object(package_release, "prepare_qt_materials", return_value=None), redirect_stdout(io.StringIO()):
                 package_release.main()
             output = root / "dist" / f"Abracatabra_v{__version__}_Windows_x64.zip"
             with ZipFile(output) as archive:

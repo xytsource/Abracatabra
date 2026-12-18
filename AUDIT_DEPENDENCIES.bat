@@ -6,7 +6,7 @@ if errorlevel 1 exit /b 1
 ".venv\Scripts\python.exe" -m pip install -r requirements-build.txt
 if errorlevel 1 goto failed
 if not exist ".audit-venv\Scripts\python.exe" (
-    py -3.12 -m venv .audit-venv
+    py -3.14 -m venv .audit-venv
     if errorlevel 1 goto failed
 )
 ".audit-venv\Scripts\python.exe" -m pip install "pip>=26.2"

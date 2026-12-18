@@ -6,7 +6,7 @@
 - [ ] Keep LICENSE, NOTICE and THIRD_PARTY_NOTICES.md in the repository and in redistributed copies.
 - [ ] Verify the repository has no credentials, private paths, machine-specific data, virtual environments, build output or unrelated files.
 - [ ] Publish source and portable binaries separately. Do not describe the application as OSI-approved open-source software; the noncommercial restriction makes it source-available.
-- [ ] Run CI, the dependency audit and the exact v1.0.1 build on Windows before tagging v1.0.1.
+- [ ] Run CI, the dependency audit and the exact v1.0.2 build on Windows before tagging v1.0.2.
 
 ## Portable binary / Binario portable
 
@@ -14,7 +14,10 @@
 - [ ] Review the installed license inventory; add missing notices and the applicable license texts for every distributed component. The packaged LGPL/GPL texts supplement, but do not replace, component-level license review.
 - [ ] Review the LGPL obligations for Qt and PySide6/Shiboken6, including availability of exact corresponding library source (or a compliant source offer), ability to replace/relink applicable libraries and required notices. The application's noncommercial license does not limit rights in those components.
 - [ ] Preserve separate runtime libraries; do not distribute modules under incompatible license terms without resolving the issue.
-- [ ] Verify any required Python runtime notices and other bundled library terms.
+- [ ] Inspect `NATIVE_RUNTIME_SHA256.txt` for all shipped native files; ensure no OpenSSL, Mesa software fallback, unused Qt Network or standalone Microsoft runtime DLLs are present. Review any remaining native dependencies; pip-audit does not cover all embedded native code.
+- [ ] Verify any required Python runtime notices and other bundled library terms, including embedded Microsoft Distributable Code terms. Install the official Microsoft VC++ x64 redistributable on the test PC if needed.
+- [ ] Review `third_party_licenses/Qt-LGPLv3/NOTICE_SCAN.txt` and ensure missing referenced notices are resolved. Verify the separate Qt source ZIP and its SHA-256; attach both next to the portable ZIP and its SHA-256 in the same GitHub Release, with free access to the required corresponding source. Review the wheel build configuration and supplement the upstream archive with any missing corresponding source/build materials.
+- [ ] Verify replacement of ABI-compatible LGPL libraries in an extracted copy and review `QT_SOURCE_AND_REPLACEMENT.md`.
 - [ ] Test the final ZIP on a clean Windows x64 PC and verify its SHA-256.
 - [ ] Scan the final binary and note that it is unsigned unless the owner signs it.
 

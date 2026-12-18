@@ -37,11 +37,21 @@ def run():
             require(all(not window.mascot_frames[name].isNull() for name in POSES), "Wizard assets are missing.")
             require(window.titlebar.language_switch.size().width() == 72, "Language switch size is incorrect.")
             require(not window.grab().isNull(), "Unable to render application window.")
+            if getattr(sys, "frozen", False):
+                import hashlib
+                import importlib.util
+                require(importlib.util.find_spec("_ssl") is None, "Unexpected frozen SSL module.")
+                require(importlib.util.find_spec("_hashlib") is None, "Unexpected frozen OpenSSL hash module.")
+                require(hashlib.sha256(b"abracatabra").digest_size == 32, "Hash fallback failed.")
             path = base / "sample ñ.png"
             image = Image.new("RGBA", (320, 180))
             ImageDraw.Draw(image).rectangle((100, 50, 219, 129), fill=(140, 66, 231, 180))
             image.save(path)
             source = load_image(path)
+            for format_name in ("JPEG", "WEBP", "BMP"):
+                fixture = base / f"sample.{format_name.lower()}"
+                image.convert("RGB").save(fixture, format=format_name)
+                require(load_image(fixture).size == (320, 180), f"Frozen decoder failed: {format_name}")
             original = square_preview(source, 256)
             window.loaded((source, str(path), original, {size: square_preview(source, size) for size in SIZES}))
             selection = CropSelection.centered(source.size).zoom_to(2)

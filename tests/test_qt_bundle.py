@@ -99,3 +99,43 @@ class QtBundleTests(unittest.TestCase):
             check_imports(entries)
             with self.assertRaisesRegex(ValueError, "missing Qt library qt6svg.dll"):
                 check_imports(entries[:1])
+
+    def test_offline_native_allowlist(self):
+        for filename in (
+            "libssl-3.dll", "libcrypto-3.dll", "libssl-3-x64.dll", "libcrypto-3-x64.dll",
+            "PySide6/Qt6Network.dll", "PySide6/Qt6OpenGL.dll", "PySide6/opengl32sw.dll",
+            "_ssl.pyd", "_hashlib.pyd", "_hashlib.cp314-win_amd64.pyd",
+            "VCRUNTIME140.dll", "PySide6/MSVCP140_1.dll",
+        ):
+            self.assertFalse(keep_qt_entry(filename), filename)
+        self.assertTrue(keep_qt_entry("PIL/_imaging.cp314-win_amd64.pyd"))
+        self.assertTrue(keep_qt_entry("python314.dll"))
+
+    def test_disallow_openssl_import_even_if_present(self):
+        class FakePE:
+            def __init__(self, source, fast_load):
+                self.DIRECTORY_ENTRY_IMPORT = [SimpleNamespace(dll=b"libcrypto-3.dll")]
+            def parse_data_directories(self, directories):
+                pass
+            def close(self):
+                pass
+        fake = SimpleNamespace(PE=FakePE, DIRECTORY_ENTRY={
+            "IMAGE_DIRECTORY_ENTRY_IMPORT": 1, "IMAGE_DIRECTORY_ENTRY_DELAY_IMPORT": 13,
+        })
+        with patch.dict(sys.modules, {"pefile": fake}):
+            with self.assertRaisesRegex(ValueError, "imports excluded native library"):
+                check_imports([("module.pyd", "module.pyd", "BINARY"), ("libcrypto-3.dll", "libcrypto-3.dll", "BINARY")])
+
+    def test_microsoft_runtime_import_remains_external(self):
+        class FakePE:
+            def __init__(self, source, fast_load):
+                self.DIRECTORY_ENTRY_IMPORT = [SimpleNamespace(dll=b"VCRUNTIME140.dll")]
+            def parse_data_directories(self, directories):
+                pass
+            def close(self):
+                pass
+        fake = SimpleNamespace(PE=FakePE, DIRECTORY_ENTRY={
+            "IMAGE_DIRECTORY_ENTRY_IMPORT": 1, "IMAGE_DIRECTORY_ENTRY_DELAY_IMPORT": 13,
+        })
+        with patch.dict(sys.modules, {"pefile": fake}):
+            check_imports([("python314.dll", "python314.dll", "BINARY")])

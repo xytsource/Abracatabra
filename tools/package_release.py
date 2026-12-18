@@ -11,7 +11,8 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from abracatabra import __version__
-from tools.qt_bundle import inventory_qt_bundle
+from tools.qt_bundle import check_imports, inventory_qt_bundle
+from tools.qt_sources import prepare_qt_materials
 
 ROOT = Path(__file__).resolve().parents[1]
 LICENSE_PREFIXES = ("license", "licence", "copying", "notice", "copyright")
@@ -83,6 +84,16 @@ def copy_dependency_metadata(destination):
     for filename in ("GPL-3.0.txt", "LGPL-3.0.txt"):
         shutil.copyfile(ROOT / "licenses" / "qt" / filename, qt_license_root / filename)
         index.append(f"Qt LGPL license text: {(qt_license_root / filename).relative_to(destination).as_posix()}")
+    for package in ("PySide6-Essentials", "shiboken6"):
+        dist = metadata.distribution(package)
+        wheel_metadata = qt_license_root / f"{safe_component(package)}-{safe_component(dist.version)}-metadata"
+        wheel_metadata.mkdir(exist_ok=True)
+        for filename in ("WHEEL", "METADATA", "RECORD"):
+            content = dist.read_text(filename)
+            if content is not None:
+                target = wheel_metadata / f"{filename}.txt"
+                target.write_text(content, encoding="utf-8")
+                index.append(f"  Wheel metadata: {target.relative_to(destination).as_posix()}")
     (destination / "BUILD_DEPENDENCIES.txt").write_text("\n".join(versions) + "\n", encoding="utf-8")
     (license_root / "INDEX.txt").write_text(
         "License/notice files discovered in the local build environment. Review required before redistribution.\n\n"
@@ -127,6 +138,19 @@ def archive_directory(source: Path, output: Path):
             temp_path.unlink(missing_ok=True)
 
 
+def inspect_native_bundle(portable):
+    entries = [
+        (path.relative_to(portable).as_posix(), str(path), "BINARY")
+        for path in sorted(portable.rglob("*"))
+        if path.is_file() and path.suffix.lower() in {".exe", ".dll", ".pyd"}
+    ]
+    check_imports(entries)
+    return [
+        f"{sha256_file(Path(source))}  {name}"
+        for name, source, _ in entries
+    ]
+
+
 def main():
     dist = ROOT / "dist"
     portable = dist / "Abracatabra"
@@ -134,10 +158,17 @@ def main():
     if not executable.is_file():
         raise SystemExit("Missing Abracatabra.exe. Build the application first.")
     qt_entries = inventory_qt_bundle(portable)
+    native_entries = inspect_native_bundle(portable)
+    (portable / "NATIVE_RUNTIME_SHA256.txt").write_text("\n".join(native_entries) + "\n", encoding="utf-8")
     (portable / "QT_RUNTIME_FILES.txt").write_text("\n".join(qt_entries) + "\n", encoding="utf-8")
-    for filename in ("PORTABLE_README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "DISTRIBUTION_CHECKLIST.md", "CHANGELOG.md"):
+    for filename in ("PORTABLE_README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "DISTRIBUTION_CHECKLIST.md", "CHANGELOG.md", "QT_SOURCE_AND_REPLACEMENT.md"):
         shutil.copyfile(ROOT / filename, portable / filename)
     copy_dependency_metadata(portable)
+    source_bundle = prepare_qt_materials(ROOT, portable)
+    if source_bundle is not None:
+        with (portable / "third_party_licenses" / "INDEX.txt").open("a", encoding="utf-8") as handle:
+            handle.write("\nQt upstream source/notice materials: third_party_licenses/Qt-LGPLv3/\n")
+            handle.write(f"Adjacent release source asset: {source_bundle.name}\n")
     output = dist / f"Abracatabra_v{__version__}_Windows_x64.zip"
     digest = archive_directory(portable, output)
     output.with_suffix(output.suffix + ".sha256").write_text(f"{digest}  {output.name}\n", encoding="ascii")

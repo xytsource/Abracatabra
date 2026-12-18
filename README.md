@@ -7,9 +7,9 @@ An offline image-to-ICO converter powered by a grumpy pixel-art wizard cat.
 
 Conversor de imágenes a ICO sin conexión, acompañado de un gato mago gruñón en pixel art.
 
-**v1.0.1 · Windows · Source-available · Noncommercial**
+**v1.0.2 · Windows · Source-available · Noncommercial**
 
-![Abracatabra v1.0.1 — image loaded and six ICO resolutions previewed](docs/preview.webp)
+![Abracatabra — image loaded and six ICO resolutions previewed (interface unchanged in v1.0.2)](docs/preview.webp)
 
 [English](#english) · [Español](#español)
 
@@ -33,7 +33,7 @@ Abracatabra converts your images into a single ICO file containing multiple icon
 ### Requirements
 
 - Windows x64.
-- Python 3.12 x64 with the Python launcher (for running or building from source).
+- Python 3.14.11 or newer 3.14.x x64 with the Python launcher (for running or building from source).
 - Internet access for initial dependency installation only.
 
 The application uses Pillow and PySide6 Essentials.
@@ -62,7 +62,7 @@ Switch between EN and ES at any time without losing the current image or selecte
 - The executable is generated at `dist/Abracatabra/Abracatabra.exe`. Keep its accompanying files together.
 - The build also creates a portable ZIP and its SHA-256 checksum.
 
-A portable build can run without Python on the target machine. Public binary distribution is pending the final third-party licensing review. See [distribution checklist](DISTRIBUTION_CHECKLIST.md), [QA](QA.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+The Windows portable does not require Python on the target machine. If the Microsoft Visual C++ Redistributable x64 is missing, install it from [Microsoft](https://aka.ms/vc14/vc_redist.x64.exe). The release build excludes standalone OpenSSL, Qt Network, software OpenGL and Microsoft runtime DLLs; Windows testing must verify compatibility. `BUILD_EXE.bat` also downloads and verifies the official Qt source archives and builds a separate Qt source ZIP. Public binary distribution remains subject to the final third-party licensing review. See [distribution checklist](DISTRIBUTION_CHECKLIST.md), [QA](QA.md) and [third-party notices](THIRD_PARTY_NOTICES.md) and [Qt source and library replacement](QT_SOURCE_AND_REPLACEMENT.md).
 
 ### Limits
 
@@ -88,7 +88,7 @@ Abracatabra convierte tus imágenes en un único archivo ICO con múltiples reso
 ### Requisitos
 
 - Windows x64.
-- Python 3.12 x64 con el launcher de Python (para ejecutar o compilar desde el código fuente).
+- Python 3.14.11 o una versión 3.14.x posterior x64 con el launcher de Python (para ejecutar o compilar desde el código fuente).
 - Conexión a Internet únicamente para la instalación inicial de dependencias.
 
 La aplicación utiliza Pillow y PySide6 Essentials.
@@ -117,7 +117,7 @@ Cambia entre EN y ES en cualquier momento sin perder la imagen ni los tamaños s
 - El ejecutable se genera en `dist/Abracatabra/Abracatabra.exe`. Conserva todos sus archivos juntos.
 - La compilación también genera un ZIP portable y su suma de comprobación SHA-256.
 
-El portable puede funcionar sin Python en el equipo de destino. La distribución pública del binario queda pendiente de la revisión definitiva de licencias de terceros. Consulta la [lista de distribución](DISTRIBUTION_CHECKLIST.md), las [pruebas QA](QA.md) y los [avisos de terceros](THIRD_PARTY_NOTICES.md).
+El portable de Windows no requiere Python en el equipo de destino. Si falta Microsoft Visual C++ Redistributable x64, instálalo desde [Microsoft](https://aka.ms/vc14/vc_redist.x64.exe). La compilación excluye OpenSSL independiente, Qt Network, OpenGL por software y las DLL del runtime de Microsoft; las pruebas en Windows deben verificar la compatibilidad. `BUILD_EXE.bat` también descarga y verifica los archivos fuente oficiales de Qt y genera un ZIP de fuentes separado. La distribución pública del binario queda sujeta a la revisión definitiva de licencias de terceros. Consulta la [lista de distribución](DISTRIBUTION_CHECKLIST.md), las [pruebas QA](QA.md) y los [avisos de terceros](THIRD_PARTY_NOTICES.md) y [código de Qt y reemplazo de bibliotecas](QT_SOURCE_AND_REPLACEMENT.md).
 
 ### Límites
 

@@ -1,51 +1,48 @@
-# QA — 1.0.1 portable packaging review candidate
+# QA — 1.0.2 native runtime and distribution review
 
-## 1.0.1 status
+## Background
 
-The owner reported a successful 1.0.0 Windows build with PySide6 Essentials declaring LGPL/GPL and found Qt6VirtualKeyboard, Qt6Pdf and Qt QML/Quick among its bundled DLLs. The 1.0.1 source changes the build configuration and metadata collection only; it is not yet a verified Windows portable release.
+The owner built and tested 1.0.1 on Windows, reported a clean Python package vulnerability audit, and GitHub Windows CI completed successfully. The released-as-source version was kept separate from the unpublished portable candidate.
 
-- Local Python 3.12.16: 60 automated tests passed, 9 Qt GUI tests skipped (PySide6 not installed).
-- New tests cover destination-path filtering on Windows and Unix paths, preservation of necessary plugins, rejection of unexpected Qt runtime files, missing plugins, invalid Qt environment metadata, simulated PE import validation, and exclusion of Python source/cache files from license collection.
-- Actual PyInstaller compilation, PE dependency verification with real DLLs, GUI rendering, Windows dependency audit and clean-PC portable testing are pending.
-- Review the actual `QT_RUNTIME_FILES.txt`, `BUILD_DEPENDENCIES.txt` and `third_party_licenses/INDEX.txt` after building, as well as third-party notices, corresponding library source and replacement rights before publication. The LGPL/GPL texts alone are not proof of compliance.
+The owner-built 1.0.1 portable was examined independently. ZIP integrity and SHA-256 matched. Actual PE inventory and embedded version strings identified OpenSSL 3.0.16 and 3.5.5, Qt Network, Mesa software OpenGL and standalone Microsoft runtime DLLs. The OpenSSL 3.0 series reached public end of support in September 2026; pip-audit did not cover those native versions. Static PE imports showed that the old CPython SSL and OpenSSL hash extensions required the older crypto DLL.
 
-## Earlier 1.0.0 source preparation
+## 1.0.2 scope
 
-## Status
+The new version changes packaging, documentation and self-tests only. The app's GUI, icon assets, localization, crop geometry and conversion engine are unchanged.
 
-The owner confirmed that the 0.5.0-beta build worked on Windows and confirmed completion of the dependency audit after updating pip. The final 1.0.0 source retains the same application runtime and assets. The exact 1.0.0 portable build and its dependency/license inventory still need verification; no final Windows binary has been built in this development environment.
+- Standard Windows x64 CPython 3.14.11 or later 3.14.x is required for builds.
+- The spec excludes Qt Network, Mesa software fallback, OpenSSL DLLs, Python SSL/OpenSSL hash extensions, standalone Microsoft runtime DLLs and the previously excluded Qt modules.
+- The bundler checks actual retained PE import names and final native-file paths and produces a SHA-256 inventory. Microsoft VC++ runtime imports remain system prerequisites rather than bundled standalone DLLs.
+- The frozen smoke test checks PNG, JPEG, WEBP and BMP decoding, ICO pixel equality, localized text, rendering and the non-OpenSSL hash fallback. Source tests do not attempt to reject SSL in the development interpreter.
+- The build prepares separate SHA-256-verified official upstream source archives and a notice/attribution ZIP. Notice scan results and exact corresponding source obligations must be reviewed; the upstream archive version alone is not a compliance determination.
 
 ## Executed in the development environment
 
-- Python 3.12.16, Pillow 13.0.0.
-- 53 automated tests passed, 9 Qt GUI tests skipped because PySide6 is not installed.
-- Python source compilation succeeded.
-- Compared outputs against the 0.4.1 engine: decoded pixels and complete/selected-size ICO bytes were identical for tested PNG, JPEG, WEBP and BMP images.
-- Verified all six ICO resolutions, headers, offsets, PNG payloads, aspect ratio, alpha, actual cropped pixels, EXIF orientation and safe output replacement.
-- Added restricted-decoder, regular-file, malformed-data, truncated PNG, oversized-header, palette-alpha, animated WEBP first-frame, unsupported format, no source image text metadata in ICO and missing-output-directory checks.
-- Added static runtime-source regression checks for network/process execution imports and calls. This is a narrow regression check, not a security certification.
-- Reviewed local language settings, UI state preservation logic, crop dialog isolation and output confirmation.
-- Tested ZIP archive creation, integrity, SHA-256, inclusion of the application license and required notice, unsafe metadata filename handling, archive path restriction and failure cleanup using test fixtures. No Windows binary was created here.
+- Python 3.12.16 and Pillow 13.0.0.
+- 71 tests passed; 9 Qt GUI tests skipped because PySide6 is not installed.
+- Python source and PyInstaller spec syntax validated.
+- Added tests for forbidden runtime path filtering, mock PE imports, external VC runtime imports, official source manifest, verified cached sources, rejected wrong hashes, attribution references, safe tar paths and atomic ZIP failure cleanup.
+- Compared the original application runtime and artwork against 1.0.1; only version and self-test code differ.
+- Earlier tests verified ICO sizes, payloads, pixels, alpha, EXIF, crop geometry, malformed data, input size limits, format restrictions, translations and safe output replacement.
 
-## Performance sample
+## Actual Windows v1.0.2 candidate verification
 
-Synthetic RGBA images with a simple colored shape, one run per size. Times refer to this development environment, not Windows or a performance guarantee.
+- The owner supplied the complete Windows build log: Python 3.14.11, Qt/PySide 6.12.1, 79 automated tests passed, executable build and packaged smoke test succeeded, and the three official Qt source downloads were verified by the build.
+- Both owner-supplied 1.0.2 ZIP archives passed integrity and SHA-256 validation. The portable contained 33 EXE/DLL/PYD files; their individual SHA-256 hashes matched the generated inventory.
+- Parsed the actual PE import tables with objdump: no OpenSSL imports, excluded OpenSSL files, Qt Network, Mesa software OpenGL or standalone VC++ runtime DLLs. The VC++ system runtime imports remain declared prerequisites.
+- All 15 actual Qt/PySide/Shiboken binaries matched the SHA-256 records of the installed wheels. Qt6Core identified itself as 6.12.1.0. The three source archives matched the official pinned SHA-256 hashes; they contain the upstream license texts and build scripts/configuration entry points.
+- The first notice scan flagged seven upstream JSON records with literal control characters. Accepted those characters during attribution parsing while retaining the original unmodified records. Five additional referenced notices were recovered. The revised archive contains 221 upstream notices and attribution records (181 Qt Base, 9 Qt SVG, 31 PySide/Shiboken), with no unresolved referenced notice paths reported.
+- Updated only the two notice files in the portable; all other entries, including every binary and runtime hash, are unchanged. The portable ZIP checksum was therefore regenerated. The official Qt source ZIP and its checksum are unchanged.
+- The extra attribution regression test passed locally; the refreshed source contains 80 tests (71 passed locally, 9 skipped without Qt). The earlier 79-test Windows run did not include the later parser-only regression test.
 
-| Source | Load | Six previews | Crop at 2× | Six-size ICO export of crop |
-|---|---:|---:|---:|---:|
-| 1672 × 941 | 51.8 ms | 77.8 ms | 0.1 ms | 16.0 ms |
-| 4000 × 3000 | 144.2 ms | 571.1 ms | 0.7 ms | 125.1 ms |
-| 8000 × 4000 | 386.9 ms | 1474.9 ms | 1.2 ms | 189.2 ms |
+Final owner confirmation of the 1.0.2 Python dependency audit, actual desktop use, clean-PC test and review of licensing obligations (including corresponding source availability and the ability to replace compatible LGPL libraries) remain release-gate items. No native vulnerability-free or legal certification claim is made.
 
-The upper tested input is 32 megapixels, matching the configured limit. Initial conversion and output operations use a background worker in the GUI. Actual times and memory usage on the target machine remain to be measured.
+## Windows release gate
 
-## Final 1.0.1 release gate — Windows confirmation pending
-
-1. Extract into a fresh directory (do not reuse a full PySide6 installation). Run SETUP.bat and RUN.bat, test EN/ES, fit and crop, invalid images, existing target confirmation, alpha, selected size combinations and Unicode paths.
-2. Test native window movement, resizing at every edge, minimize and restore, Alt+Tab, high DPI at 100%, 125%, 150%, 200%, multiple screens, titlebar alignment, mascot and file dialogs. Native system controls may use the OS language.
-3. Run AUDIT_DEPENDENCIES.bat (Internet required). Review all findings and unresolved packages. No dependency vulnerability audit was executed in the development environment. The owner reported the corrected beta check was complete; repeat on the final build environment.
-4. Run BUILD_EXE.bat. Its steps include pip check, automated GUI suite, source smoke test, PyInstaller build, packaged EXE smoke test and verified ZIP with SHA-256.
-5. Extract the portable ZIP to a different Windows x64 PC without Python; run the EXE and test conversion. If using Windows Explorer or shortcuts, verify icon sizes and taskbar icon.
-6. Verify checksum, scan the compiled binary, and review exact dependency versions and license notices. The owner selected noncommercial licensing. Include LICENSE, NOTICE and DISTRIBUTION_CHECKLIST.md, and complete the third-party binary license review. Public GitHub release remains pending.
-
-Do not publish the portable build until the final Windows, dependency and third-party license checks have been completed.
+1. Install or update standard Python 3.14 x64 (3.14.11 or later). Extract into a fresh directory.
+2. Run `BUILD_EXE.bat`; it creates a new virtual environment, checks dependencies, runs unit tests, the source smoke test, PyInstaller, the packaged smoke test, native-file inspection and official Qt source preparation. If needed, install the official Microsoft Visual C++ Redistributable x64 before testing.
+3. Run `AUDIT_DEPENDENCIES.bat` and review reported vulnerabilities. The Python package audit does not verify every native library.
+4. Open the portable on Windows, test EN/ES, Fit/Crop, all four formats, all six resolutions, transparent images, Unicode paths, overwrite confirmation, mascot, window movement, resize, minimize/restore, DPI and taskbar icon.
+5. Test the extracted portable on a separate Windows x64 PC without Python, using the official Microsoft VC++ redistributable where necessary.
+6. Validate both ZIPs and checksums; inspect `NATIVE_RUNTIME_SHA256.txt`, `QT_RUNTIME_FILES.txt`, build dependencies and `third_party_licenses/Qt-LGPLv3/NOTICE_SCAN.txt`. Review exact native/component licenses, corresponding library source materials, LGPL library replacement and Microsoft embedded-code terms, then complete `DISTRIBUTION_CHECKLIST.md`.
+7. Scan the compiled binary, note unsigned status and publish the portable and Qt source bundle with checksums next to each other only after the release gates are satisfied.
