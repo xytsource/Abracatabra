@@ -7,9 +7,9 @@ An offline image-to-ICO converter powered by a grumpy pixel-art wizard cat.
 
 Conversor de imágenes a ICO sin conexión, acompañado de un gato mago gruñón en pixel art.
 
-**v1.0.3 · Windows · Source-available · Free to use**
+**v1.0.4 · Windows · MIT License**
 
-![Abracatabra — image loaded and six ICO resolutions previewed (interface unchanged in v1.0.3)](docs/preview.webp)
+![Abracatabra — image loaded and six ICO resolutions previewed (interface unchanged in v1.0.4)](docs/preview.webp)
 
 [English](#english) · [Español](#español)
 
@@ -127,9 +127,9 @@ Imágenes de hasta 64 MB y 32 megapíxeles. Si están animadas, se utiliza el pr
 
 ## License / Licencia
 
-The [XYTSOURCE Free Use License 1.0](LICENSE) permits free personal, educational and professional use (including business use), private or internal modification, and free redistribution of official unmodified versions with their notices. External distribution of modified versions or selling the software requires prior written permission, subject to independent rights. See the full terms and [Spanish translation](LICENSE_ES.md). Existing permissions for previous versions remain unaffected. The application is source-available, not OSI-approved open source.
+The original application code, artwork and documentation are distributed under the [MIT License](LICENSE). Use, modification and redistribution, including commercial use, are permitted under its terms. Preserve the copyright and license notices. See the [informational Spanish translation](LICENSE_ES.md). Prior versions retain their historical license terms.
 
-La [XYTSOURCE Free Use License 1.0](LICENSE) permite uso gratuito personal, educativo y profesional (incluidas empresas), modificaciones privadas o internas y redistribución gratuita de versiones oficiales intactas con sus avisos. La distribución externa de versiones modificadas o la venta del software requiere autorización previa por escrito, sin perjuicio de derechos independientes. Consulta los términos completos y su [traducción al español](LICENSE_ES.md). Se conservan los permisos válidos de versiones anteriores. La aplicación ofrece acceso al código fuente, pero no es código abierto aprobado por la OSI.
+El código original de la aplicación, los gráficos y la documentación se distribuyen bajo la [licencia MIT](LICENSE). Se permite su uso, modificación y redistribución, incluido el uso comercial, conforme a sus términos. Conserva los avisos de copyright y licencia. Consulta la [traducción informativa al español](LICENSE_ES.md). Las versiones anteriores conservan sus términos históricos.
 
 Third-party components retain their own licenses and rights. / Los componentes de terceros mantienen sus propias licencias y derechos.
 

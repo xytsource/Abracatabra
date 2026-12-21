@@ -2,11 +2,11 @@
 
 ## Source / Código fuente
 
-- [ ] Confirm the rights holder's attribution (XYTSOURCE), legal review of the XYTSOURCE Free Use License 1.0 and express adoption of the final English text and Spanish translation before publishing.
+- [ ] Confirm XYTSOURCE's rights to license the original project materials and the unchanged standard MIT License text in LICENSE. LICENSE_ES.md is an informational translation.
 - [ ] Keep LICENSE, LICENSE_ES.md, NOTICE and THIRD_PARTY_NOTICES.md in the repository and in redistributed copies.
 - [ ] Verify the repository has no credentials, private paths, machine-specific data, virtual environments, build output or unrelated files.
-- [ ] Publish source and portable binaries separately. Do not describe the application as OSI-approved open-source software; the restrictions on redistribution make it source-available. Preserve previously granted rights and historical releases.
-- [ ] Run CI, the dependency audit and the exact v1.0.3 build on Windows before tagging v1.0.3.
+- [ ] Publish source and portable binaries separately. Identify the original project materials as MIT-licensed and retain independent third-party licenses. Preserve previously granted rights and historical releases.
+- [ ] Run CI, the dependency audit and the exact v1.0.4 build on Windows before tagging v1.0.4.
 
 ## Portable binary / Binario portable
 
@@ -25,8 +25,8 @@ The package generator collects available license files and dependency versions, 
 
 ## References / Referencias
 
-- Application license: LICENSE and LICENSE_ES.md
-- Previous versions (historical terms): https://polyformproject.org/licenses/noncommercial/1.0.0
+- Application license: LICENSE (MIT); LICENSE_ES.md (informational translation)
+- Historical terms: refer to the LICENSE file at the corresponding release tag (including the custom license at v1.0.3 and PolyForm Noncommercial at earlier releases).
 - Qt licensing: https://doc.qt.io/qt-6/licensing.html
 - Qt LGPL obligations: https://www.qt.io/development/open-source-lgpl-obligations
 - Qt for Python notices: https://doc.qt.io/qtforpython-6/licenses.html

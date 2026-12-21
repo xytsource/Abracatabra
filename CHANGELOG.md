@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4 — MIT licensing update
+
+- Adopts the standard MIT License for original project code, artwork and documentation, consistent with Test-NetCatnection and IPurr.
+- Updates bilingual documentation, copyright notices and packaging tests.
+- Keeps historic releases and independent third-party licenses, including Qt LGPL rights.
+- No functional, visual or dependency changes.
+
 ## 1.0.3 — Licensing update
 
 - Introduces XYTSOURCE Free Use License 1.0 for original application materials: free personal and professional use, private/internal modification and free sharing of official intact versions. External distribution of modified versions and resale require written authorization, subject to independent rights.

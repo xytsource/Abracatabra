@@ -167,15 +167,21 @@ class TestPackaging(unittest.TestCase):
     def test_license_documents_and_version(self):
         from abracatabra import __version__
         source = Path(__file__).resolve().parents[1]
-        self.assertEqual(__version__, "1.0.3")
+        self.assertEqual(__version__, "1.0.4")
         for document in ("LICENSE", "NOTICE", "README.md", "THIRD_PARTY_NOTICES.md",
                          "DISTRIBUTION_CHECKLIST.md", "QT_SOURCE_AND_REPLACEMENT.md", "RELEASE_NOTES.md"):
             text = (source / document).read_text(encoding="utf-8")
-            self.assertIn("XYTSOURCE Free Use License 1.0", text, document)
+            self.assertRegex(text, r"(?i)MIT(?:[ -]licen[cs]e)?", document)
+            self.assertNotIn("XYTSOURCE Free Use License 1.0", text, document)
             self.assertNotIn("SPDX-License-Identifier: PolyForm", text, document)
-        self.assertIn("Licencia de Uso Gratuito XYTSOURCE 1.0", (source / "LICENSE_ES.md").read_text(encoding="utf-8"))
-        self.assertIn("1.0.3", (source / "version_info.txt").read_text(encoding="utf-8"))
-        self.assertIn("v1.0.3_Windows_x64.zip", (source / "BUILD_EXE.bat").read_text(encoding="utf-8"))
+        license_text = (source / "LICENSE").read_text(encoding="utf-8")
+        self.assertTrue(license_text.startswith("MIT License\n\nCopyright (c) 2026 XYTSOURCE"))
+        self.assertIn("sublicense, and/or sell", license_text)
+        self.assertIn("The above copyright notice and this permission notice", license_text)
+        self.assertIn("SPDX-License-Identifier: MIT", (source / "NOTICE").read_text(encoding="utf-8"))
+        self.assertIn("Licencia MIT", (source / "LICENSE_ES.md").read_text(encoding="utf-8"))
+        self.assertIn("1.0.4", (source / "version_info.txt").read_text(encoding="utf-8"))
+        self.assertIn("v1.0.4_Windows_x64.zip", (source / "BUILD_EXE.bat").read_text(encoding="utf-8"))
 
     def test_portable_release_includes_application_license(self):
         from contextlib import redirect_stdout
@@ -196,8 +202,8 @@ class TestPackaging(unittest.TestCase):
                 self.assertIsNone(archive.testzip())
                 for document in documents:
                     self.assertEqual(archive.read(f"Abracatabra/{document}"), (root / document).read_bytes())
-                self.assertIn(b"XYTSOURCE Free Use License 1.0", archive.read("Abracatabra/LICENSE"))
-                self.assertIn(b"Required Notice: Copyright (c) 2026 XYTSOURCE", archive.read("Abracatabra/NOTICE"))
+                self.assertIn(b"MIT License", archive.read("Abracatabra/LICENSE"))
+                self.assertIn(b"Copyright (c) 2026 XYTSOURCE", archive.read("Abracatabra/NOTICE"))
             checksum = output.with_suffix(output.suffix + ".sha256")
             self.assertEqual(checksum.read_text().split()[0], sha256_file(output))
 

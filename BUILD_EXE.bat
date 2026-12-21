@@ -24,8 +24,8 @@ if errorlevel 1 goto failed
 if errorlevel 1 goto failed
 echo.
 echo Build complete: dist\Abracatabra\Abracatabra.exe
-echo Portable ZIP: dist\Abracatabra_v1.0.3_Windows_x64.zip
-echo Qt source bundle: dist\Abracatabra_v1.0.3_Qt_6.12.1_sources.zip
+echo Portable ZIP: dist\Abracatabra_v1.0.4_Windows_x64.zip
+echo Qt source bundle: dist\Abracatabra_v1.0.4_Qt_6.12.1_sources.zip
 pause
 exit /b 0
 :failed

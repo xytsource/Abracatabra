@@ -1,6 +1,8 @@
-# Abracatabra — Windows portable v1.0.3
+# Abracatabra — Windows portable v1.0.4
 
 ## English
+
+The original application materials are distributed under the MIT License in LICENSE. Third-party notices remain separate.
 
 Extract the entire ZIP to a local folder and run `Abracatabra.exe`. Keep the bundled runtime files and folders alongside it. Python is not required on the target PC. If the executable reports missing Microsoft runtime DLLs, install the official x64 Visual C++ Redistributable from https://aka.ms/vc14/vc_redist.x64.exe. Standalone Microsoft runtime DLLs are not included.
 
@@ -9,6 +11,8 @@ Use EN / ES in the title bar to change languages. Browse or drop an image, use F
 The portable build is unsigned unless separately signed by the owner. Verify the final build and complete the distribution checklist before publishing. Verify the ZIP SHA-256 checksum against the supplied checksum file.
 
 ## Español
+
+Los materiales originales de la aplicación se distribuyen bajo la licencia MIT de LICENSE. Los avisos de terceros se mantienen por separado.
 
 Descomprime el ZIP completo en una carpeta local y ejecuta `Abracatabra.exe`. Mantén junto a él todos los archivos y carpetas del entorno portable. No es necesario instalar Python en el PC de destino. Si el ejecutable informa que faltan DLL del runtime de Microsoft, instala Visual C++ Redistributable x64 desde https://aka.ms/vc14/vc_redist.x64.exe. No se incluyen las DLL independientes del runtime de Microsoft.
 
