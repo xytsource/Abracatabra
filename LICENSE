@@ -1,118 +1,80 @@
-# PolyForm Noncommercial License 1.0.0
+XYTSOURCE Free Use License 1.0
 
-<https://polyformproject.org/licenses/noncommercial/1.0.0>
+1. Scope
+"Licensor" means the copyright holder identified in the accompanying NOTICE.
+"Software" means the original application code, assets and documentation
+expressly released under this license, to the extent the Licensor has authority
+to license them. Separate third-party materials are excluded.
 
-## Acceptance
+2. Free use and internal modifications
+The Licensor grants a worldwide, nonexclusive, royalty-free copyright license
+to install, run, copy for use, study and modify the Software for personal,
+educational, professional, institutional or business purposes. Modified copies
+may be used privately or within the same legal entity, including by personnel
+acting solely on its behalf. No fee or further permission is required for these
+activities. Ordinary paid work performed using the Software and distribution
+of independently created output are not restricted by this license.
 
-In order to get any license under these terms, you must agree
-to them as both strict obligations and conditions to all
-your licenses.
-## Copyright License
+3. Sharing official versions
+You may reproduce and distribute unmodified official releases, including source
+and executable packages, without charge, provided that you preserve their
+copyright, license, attribution and third-party notices, and do not imply
+official endorsement or falsely represent yourself as their author or publisher.
+Making an unmodified package available must not be conditional on payment.
+Ordinary general Internet access charges are not charges for the Software.
 
-The licensor grants you a copyright license for the
-software to do everything you might do with the software
-that would otherwise infringe the licensor's copyright
-in it for any permitted purpose.  However, you may
-only distribute the software according to [Distribution
-License](#distribution-license) and make changes or new works
-based on the software according to [Changes and New Works
-License](#changes-and-new-works-license).
-## Distribution License
+4. Modified versions and commercialization
+Except for the permissions in Sections 2 and 5, distributing or making available
+to another person or legal entity a modified version, or a derivative work
+incorporating copyright-protected portions of the Software, requires prior
+written permission from the Licensor. Renaming or rebranding such a work does
+not remove this requirement.
+Prior written permission is also required to sell the Software or such a
+modified version, charge for access to it as a product or hosted service, or
+include it as a paid component of a commercial product. This does not prohibit
+paid professional work, independent services or ordinary business operations
+that use the Software as a tool, or charging for independently created output.
 
-The licensor grants you an additional copyright license
-to distribute copies of the software.  Your license
-to distribute covers distributing the software with
-changes and new works permitted by [Changes and New Works
-License](#changes-and-new-works-license).
-## Notices
+5. Collaboration and existing rights
+You may send proposed fixes and patches to the official project and use its
+designated code review and contribution channels for that purpose.
+Where the Software is hosted in a public GitHub repository, this license does
+not diminish rights granted under GitHub's applicable terms, including viewing
+and forking through the service. Such platform permissions do not themselves
+grant an independent license to publish modified releases outside those rights.
+Rights validly granted for earlier versions under other licenses are not
+withdrawn. Nothing here limits rights that applicable law makes nonwaivable.
 
-You must ensure that anyone who gets a copy of any part of
-the software from you also gets a copy of these terms or the
-URL for them above, as well as copies of any plain-text lines
-beginning with `Required Notice:` that the licensor provided
-with the software.  For example:
+6. Identity and third-party components
+This license does not transfer ownership of copyright or grant a license to
+use the Licensor's name, logos or project artwork as a separate brand or
+to misrepresent origin or endorsement. Truthful attribution, reference to the
+project and distribution of artwork as part of an authorized unmodified
+release are permitted.
+Third-party components retain their own copyright notices and license terms.
+This license does not restrict rights under those independent licenses.
+In particular, nothing here prevents modification, replacement, relinking,
+redistribution or reverse engineering to the extent authorized or required by
+applicable third-party licenses, including reverse engineering for debugging
+modifications to LGPL libraries and running a lawfully relinked application.
 
-> Required Notice: Copyright Yoyodyne, Inc. (http://example.com)
-## Changes and New Works License
+7. Term and breach
+This license continues while its conditions are satisfied. If a recipient
+materially breaches its conditions and fails to remedy the breach within
+30 days after written notice where remedy is possible, the Licensor may
+terminate the permissions granted by this license to that recipient.
+Termination does not affect permissions granted independently to others,
+or third-party or nonwaivable statutory rights.
 
-The licensor grants you an additional copyright license to
-make changes and new works based on the software for any
-permitted purpose.
+8. Disclaimer
+To the extent permitted by applicable law, the Software is provided as is,
+without warranties. The Licensor disclaims liability for loss arising from its
+use to the extent legally permissible. Nothing excludes liabilities or
+consumer rights that applicable law does not allow to be excluded.
 
-## Patent License
+The English text governs in case of discrepancy
+with the Spanish translation, subject to mandatory applicable law.
 
-The licensor grants you a patent license for the software that
-covers patent claims the licensor can license, or becomes able
-to license, that you would infringe by using the software.
-
-## Noncommercial Purposes
-
-Any noncommercial purpose is a permitted purpose.
-## Personal Uses
-
-Personal use for research, experiment, and testing for
-the benefit of public knowledge, personal study, private
-entertainment, hobby projects, amateur pursuits, or religious
-observance, without any anticipated commercial application,
-is use for a permitted purpose.
-## Noncommercial Organizations
-
-Use by any charitable organization, educational institution,
-public research organization, public safety or health
-organization, environmental protection organization,
-or government institution is use for a permitted purpose
-regardless of the source of funding or obligations resulting
-from the funding.
-
-## Fair Use
-
-You may have "fair use" rights for the software under the
-law. These terms do not limit them.
-## No Other Rights
-
-These terms do not allow you to sublicense or transfer any of
-your licenses to anyone else, or prevent the licensor from
-granting licenses to anyone else.  These terms do not imply
-any other licenses.
-## Patent Defense
-
-If you make any written claim that the software infringes or
-contributes to infringement of any patent, your patent license
-for the software granted under these terms ends immediately. If
-your company makes such a claim, your patent license ends
-immediately for work on behalf of your company.
-## Violations
-
-The first time you are notified in writing that you have
-violated any of these terms, or done anything with the software
-not covered by your licenses, your licenses can nonetheless
-continue if you come into full compliance with these terms,
-and take practical steps to correct past violations, within
-32 days of receiving notice.  Otherwise, all your licenses
-end immediately.
-## No Liability
-
-***As far as the law allows, the software comes as is, without
-any warranty or condition, and the licensor will not be liable
-to you for any damages arising out of these terms or the use
-or nature of the software, under any kind of legal claim.***
-## Definitions
-
-The **licensor** is the individual or entity offering these
-terms, and the **software** is the software the licensor makes
-available under these terms.
-
-**You** refers to the individual or entity agreeing to these
-terms.
-**Your company** is any legal entity, sole proprietorship,
-or other kind of organization that you work for, plus all
-organizations that have control over, are under the control of,
-or are under common control with that organization.  **Control**
-means ownership of substantially all the assets of an entity,
-or the power to direct its management and policies by vote,
-contract, or otherwise.  Control can be direct or indirect.
-**Your licenses** are all the licenses granted to you for the
-software under these terms.
-
-**Use** means anything you do with the software requiring one
-of your licenses.
+All rights not expressly granted or otherwise available under applicable law
+are reserved. Requests for additional permission should be directed to the
+copyright holder through the official project's contact channel.

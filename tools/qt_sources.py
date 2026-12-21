@@ -70,7 +70,7 @@ def download_source(cache, archive):
     print(f"Downloading verified upstream source: {archive.name}", flush=True)
     temp_path = None
     try:
-        request = Request(archive.url, headers={"User-Agent": "Abracatabra-build/1.0.2"})
+        request = Request(archive.url, headers={"User-Agent": f"Abracatabra-build/{__version__}"})
         with urlopen(request, timeout=90) as response:
             if urlparse(response.geturl()).scheme != "https":
                 raise ValueError("Source download redirected outside HTTPS.")

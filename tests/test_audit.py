@@ -164,6 +164,19 @@ class TestPackaging(unittest.TestCase):
         self.assertLessEqual(len(safe_component("a" * 500)), 120)
 
 
+    def test_license_documents_and_version(self):
+        from abracatabra import __version__
+        source = Path(__file__).resolve().parents[1]
+        self.assertEqual(__version__, "1.0.3")
+        for document in ("LICENSE", "NOTICE", "README.md", "THIRD_PARTY_NOTICES.md",
+                         "DISTRIBUTION_CHECKLIST.md", "QT_SOURCE_AND_REPLACEMENT.md", "RELEASE_NOTES.md"):
+            text = (source / document).read_text(encoding="utf-8")
+            self.assertIn("XYTSOURCE Free Use License 1.0", text, document)
+            self.assertNotIn("SPDX-License-Identifier: PolyForm", text, document)
+        self.assertIn("Licencia de Uso Gratuito XYTSOURCE 1.0", (source / "LICENSE_ES.md").read_text(encoding="utf-8"))
+        self.assertIn("1.0.3", (source / "version_info.txt").read_text(encoding="utf-8"))
+        self.assertIn("v1.0.3_Windows_x64.zip", (source / "BUILD_EXE.bat").read_text(encoding="utf-8"))
+
     def test_portable_release_includes_application_license(self):
         from contextlib import redirect_stdout
         from abracatabra import __version__
@@ -172,7 +185,7 @@ class TestPackaging(unittest.TestCase):
             portable = root / "dist" / "Abracatabra"
             portable.mkdir(parents=True)
             (portable / "Abracatabra.exe").write_bytes(b"packaging fixture")
-            documents = ("PORTABLE_README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "DISTRIBUTION_CHECKLIST.md", "CHANGELOG.md", "QT_SOURCE_AND_REPLACEMENT.md")
+            documents = ("PORTABLE_README.md", "LICENSE", "LICENSE_ES.md", "NOTICE", "THIRD_PARTY_NOTICES.md", "DISTRIBUTION_CHECKLIST.md", "CHANGELOG.md", "QT_SOURCE_AND_REPLACEMENT.md")
             source = Path(__file__).resolve().parents[1]
             for document in documents:
                 (root / document).write_bytes((source / document).read_bytes())
@@ -183,7 +196,7 @@ class TestPackaging(unittest.TestCase):
                 self.assertIsNone(archive.testzip())
                 for document in documents:
                     self.assertEqual(archive.read(f"Abracatabra/{document}"), (root / document).read_bytes())
-                self.assertIn(b"PolyForm Noncommercial License 1.0.0", archive.read("Abracatabra/LICENSE"))
+                self.assertIn(b"XYTSOURCE Free Use License 1.0", archive.read("Abracatabra/LICENSE"))
                 self.assertIn(b"Required Notice: Copyright (c) 2026 XYTSOURCE", archive.read("Abracatabra/NOTICE"))
             checksum = output.with_suffix(output.suffix + ".sha256")
             self.assertEqual(checksum.read_text().split()[0], sha256_file(output))

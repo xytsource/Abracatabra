@@ -1,4 +1,4 @@
-# Abracatabra — Windows portable v1.0.2
+# Abracatabra — Windows portable v1.0.3
 
 ## English
 
@@ -16,6 +16,6 @@ Usa EN / ES para cambiar de idioma. Selecciona o arrastra una imagen, utiliza Aj
 
 La versión portable no tiene firma digital, salvo que el titular la firme por separado. Verifica la compilación definitiva y completa la lista de distribución antes de publicar. Verifica el SHA-256 del ZIP con el archivo de comprobación.
 
-See / Consulta `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, `DISTRIBUTION_CHECKLIST.md` and / y `third_party_licenses/INDEX.txt` before redistribution / antes de redistribuir.
+See / Consulta `LICENSE`, `LICENSE_ES.md`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, `DISTRIBUTION_CHECKLIST.md` and / y `third_party_licenses/INDEX.txt` before redistribution / antes de redistribuir.
 
 The release must make the separate Qt source ZIP available alongside the portable download. / La Release debe ofrecer el ZIP separado de fuentes Qt junto a la descarga del portable. See / Consulta `QT_SOURCE_AND_REPLACEMENT.md`.

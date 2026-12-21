@@ -7,9 +7,9 @@ An offline image-to-ICO converter powered by a grumpy pixel-art wizard cat.
 
 Conversor de imágenes a ICO sin conexión, acompañado de un gato mago gruñón en pixel art.
 
-**v1.0.2 · Windows · Source-available · Noncommercial**
+**v1.0.3 · Windows · Source-available · Free to use**
 
-![Abracatabra — image loaded and six ICO resolutions previewed (interface unchanged in v1.0.2)](docs/preview.webp)
+![Abracatabra — image loaded and six ICO resolutions previewed (interface unchanged in v1.0.3)](docs/preview.webp)
 
 [English](#english) · [Español](#español)
 
@@ -127,9 +127,9 @@ Imágenes de hasta 64 MB y 32 megapíxeles. Si están animadas, se utiliza el pr
 
 ## License / Licencia
 
-The original application is source-available under [PolyForm Noncommercial 1.0.0](LICENSE). Use, modification and distribution are permitted under its terms. Commercial use outside those terms requires separate authorization from the copyright holder. It is not an OSI-approved open-source license.
+The [XYTSOURCE Free Use License 1.0](LICENSE) permits free personal, educational and professional use (including business use), private or internal modification, and free redistribution of official unmodified versions with their notices. External distribution of modified versions or selling the software requires prior written permission, subject to independent rights. See the full terms and [Spanish translation](LICENSE_ES.md). Existing permissions for previous versions remain unaffected. The application is source-available, not OSI-approved open source.
 
-La aplicación original se ofrece bajo [PolyForm Noncommercial 1.0.0](LICENSE). Se permiten el uso, la modificación y la distribución dentro de sus condiciones. Los usos comerciales fuera de esos términos requieren autorización adicional del titular. No es una licencia de código abierto aprobada por la OSI.
+La [XYTSOURCE Free Use License 1.0](LICENSE) permite uso gratuito personal, educativo y profesional (incluidas empresas), modificaciones privadas o internas y redistribución gratuita de versiones oficiales intactas con sus avisos. La distribución externa de versiones modificadas o la venta del software requiere autorización previa por escrito, sin perjuicio de derechos independientes. Consulta los términos completos y su [traducción al español](LICENSE_ES.md). Se conservan los permisos válidos de versiones anteriores. La aplicación ofrece acceso al código fuente, pero no es código abierto aprobado por la OSI.
 
 Third-party components retain their own licenses and rights. / Los componentes de terceros mantienen sus propias licencias y derechos.
 
