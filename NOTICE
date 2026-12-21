@@ -1,11 +1,18 @@
 Abracatabra
 Required Notice: Copyright (c) 2026 XYTSOURCE (@xytsource)
-SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 
-The original Abracatabra application code, artwork and associated project documentation are offered under the terms in LICENSE. Commercial licensing requires separate permission from the copyright holder.
+License for Abracatabra v1.0.3: XYTSOURCE Free Use License 1.0
+(see LICENSE and the Spanish translation LICENSE_ES.md).
+The license terms cover original application code, artwork and documentation
+to the extent the rights holder may license them. Permissions already granted
+for earlier versions remain unaffected.
 
-Third-party software remains governed by its own license terms. This notice does not restrict any rights granted by the licenses of third-party components.
+Third-party components retain their separate copyright and license rights.
+No restriction here limits their independent license permissions, including
+LGPL library replacement, relinking and debugging rights.
 
-La aplicación original, sus gráficos y la documentación del proyecto se ofrecen bajo los términos de LICENSE. Para usos comerciales fuera de los términos de esa licencia, se requiere autorización adicional del titular.
-
-Las dependencias de terceros mantienen sus licencias y los derechos que estas conceden.
+Licencia de Abracatabra v1.0.3: XYTSOURCE Free Use License 1.0
+(consulta LICENSE y su traducción LICENSE_ES.md).
+Los términos de la licencia cubren los materiales originales sobre los que el
+titular tiene derechos suficientes. Se mantienen los permisos válidamente
+concedidos para versiones anteriores y los derechos de terceros.

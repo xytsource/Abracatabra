@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3 — Licensing update
+
+- Introduces XYTSOURCE Free Use License 1.0 for original application materials: free personal and professional use, private/internal modification and free sharing of official intact versions. External distribution of modified versions and resale require written authorization, subject to independent rights.
+- Adds the Spanish license translation to source and portable packaging; synchronizes notices, bilingual README, release documents and package smoke tests.
+- Preserves third-party licenses, LGPL replacement rights and the terms already granted to previous versions.
+- No functional, visual or dependency changes. The owner must complete the final license adoption and exact Windows release checks before publication.
+
 ## 1.0.2 — Native runtime and distribution review
 
 - Requires maintained standard CPython 3.14.11 or later 3.14.x for Windows builds and tests.

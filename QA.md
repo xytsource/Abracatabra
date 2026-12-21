@@ -1,4 +1,19 @@
-# QA — 1.0.2 native runtime and distribution review
+# QA — 1.0.3 licensing update
+
+## Scope and checks executed
+
+- Candidate based on the exact 1.0.2 publication source archive; the four current repository documents supplied by the owner match that archive.
+- Python 3.12.16 and Pillow 13.0.0: 81 tests collected, 72 passed, 9 Qt GUI tests skipped because PySide6 is unavailable in this development environment.
+- Source and PyInstaller spec syntax parsed successfully.
+- The packaging fixture verifies that both license languages and notices are included, and that the ZIP integrity and SHA-256 match. The version and current license references were checked by the regression test.
+- Compared all application files and artwork, dependency requirements, CI, preview screenshot and third-party LGPL/GPL license texts byte for byte with the prior source archive. Only the runtime version constant changed inside the application package.
+- The owner reported successful Windows compilation of the licensing review candidate, functional testing and a clean Python dependency audit on 18 December 2026. No Windows build logs or candidate archive were independently inspected in this step.
+- The adoption package removes draft status and synchronizes release documentation; no substantive license permissions or program code changed relative to the review candidate.
+- The portable containing the final documents must be regenerated, the resulting archives and hashes verified, and Windows CI and final distribution checks completed.
+- Final legal review and express adoption of the license, validation of the repackaged portable, desktop/DPI and clean-PC checks not already demonstrated, and corresponding source and third-party compliance review remain release-gate items.
+- Preserve the previous release and do not publish until the owner expressly adopts the license and completes the release gates.
+
+## Historical context — 1.0.2
 
 ## Background
 

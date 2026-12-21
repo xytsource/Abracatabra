@@ -161,7 +161,7 @@ def main():
     native_entries = inspect_native_bundle(portable)
     (portable / "NATIVE_RUNTIME_SHA256.txt").write_text("\n".join(native_entries) + "\n", encoding="utf-8")
     (portable / "QT_RUNTIME_FILES.txt").write_text("\n".join(qt_entries) + "\n", encoding="utf-8")
-    for filename in ("PORTABLE_README.md", "LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "DISTRIBUTION_CHECKLIST.md", "CHANGELOG.md", "QT_SOURCE_AND_REPLACEMENT.md"):
+    for filename in ("PORTABLE_README.md", "LICENSE", "LICENSE_ES.md", "NOTICE", "THIRD_PARTY_NOTICES.md", "DISTRIBUTION_CHECKLIST.md", "CHANGELOG.md", "QT_SOURCE_AND_REPLACEMENT.md"):
         shutil.copyfile(ROOT / filename, portable / filename)
     copy_dependency_metadata(portable)
     source_bundle = prepare_qt_materials(ROOT, portable)
