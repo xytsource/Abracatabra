@@ -1,18 +1,15 @@
 Abracatabra
-Required Notice: Copyright (c) 2026 XYTSOURCE (@xytsource)
+Copyright (c) 2026 XYTSOURCE (@xytsource)
+SPDX-License-Identifier: MIT
 
-License for Abracatabra v1.0.3: XYTSOURCE Free Use License 1.0
-(see LICENSE and the Spanish translation LICENSE_ES.md).
-The license terms cover original application code, artwork and documentation
-to the extent the rights holder may license them. Permissions already granted
-for earlier versions remain unaffected.
+The original project application code, artwork and documentation in this
+version are provided under the MIT License in LICENSE. LICENSE_ES.md is
+an informational Spanish translation. Independent third-party components
+retain their own licenses and copyright notices, including LGPL rights.
+Previous releases retain their historical license terms.
 
-Third-party components retain their separate copyright and license rights.
-No restriction here limits their independent license permissions, including
-LGPL library replacement, relinking and debugging rights.
-
-Licencia de Abracatabra v1.0.3: XYTSOURCE Free Use License 1.0
-(consulta LICENSE y su traducción LICENSE_ES.md).
-Los términos de la licencia cubren los materiales originales sobre los que el
-titular tiene derechos suficientes. Se mantienen los permisos válidamente
-concedidos para versiones anteriores y los derechos de terceros.
+El código original de la aplicación, los gráficos y la documentación de
+esta versión se distribuyen bajo la licencia MIT de LICENSE. LICENSE_ES.md
+es una traducción informativa. Los componentes independientes de terceros
+conservan sus propias licencias y avisos, incluidos los derechos LGPL.
+Las versiones anteriores conservan sus términos históricos.

@@ -1,12 +1,12 @@
 # Qt source and library replacement / Código de Qt y sustitución de bibliotecas
 
-Abracatabra uses Qt Base, Qt SVG and Qt for Python (PySide6 Essentials and Shiboken6) version 6.12.1 under the LGPLv3 option for the relevant libraries. Copyright and license rights of the third-party authors remain separate from the original application's XYTSOURCE Free Use License 1.0.
+Abracatabra uses Qt Base, Qt SVG and Qt for Python (PySide6 Essentials and Shiboken6) version 6.12.1 under the LGPLv3 option for the relevant libraries. Copyright and license rights of the third-party authors remain separate from the original application's MIT License.
 
-Abracatabra utiliza Qt Base, Qt SVG y Qt for Python (PySide6 Essentials y Shiboken6) 6.12.1 bajo la opción LGPLv3 para las bibliotecas correspondientes. Los derechos de los autores de terceros son independientes de la licencia XYTSOURCE Free Use License 1.0 de la aplicación original.
+Abracatabra utiliza Qt Base, Qt SVG y Qt for Python (PySide6 Essentials y Shiboken6) 6.12.1 bajo la opción LGPLv3 para las bibliotecas correspondientes. Los derechos de los autores de terceros son independientes de la licencia MIT de la aplicación original.
 
 ## Source access / Acceso al código
 
-The Windows release must provide the following asset alongside the portable ZIP, without an additional charge: `Abracatabra_v1.0.3_Qt_6.12.1_sources.zip`. It contains the verified official upstream release source archives. Keep the asset and its SHA-256 available for as long as the corresponding binary is distributed. Review the wheel's exact build configuration and any additional source or build materials required for complete corresponding source. No modifications to upstream Qt/PySide6 libraries are made by this project.
+The Windows release must provide the following asset alongside the portable ZIP, without an additional charge: `Abracatabra_v1.0.4_Qt_6.12.1_sources.zip`. It contains the verified official upstream release source archives. Keep the asset and its SHA-256 available for as long as the corresponding binary is distributed. Review the wheel's exact build configuration and any additional source or build materials required for complete corresponding source. No modifications to upstream Qt/PySide6 libraries are made by this project.
 
 La Release de Windows debe ofrecer el archivo indicado junto al ZIP portable, sin cargo adicional. Contiene los archivos oficiales de código fuente verificados. Mantén las fuentes y su SHA-256 disponibles mientras se distribuya el binario correspondiente. Revisa la configuración exacta de compilación de los wheels y los materiales adicionales requeridos para el código fuente correspondiente completo. Este proyecto no modifica las bibliotecas Qt/PySide6 upstream.
 

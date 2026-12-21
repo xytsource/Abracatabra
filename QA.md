@@ -1,4 +1,16 @@
-# QA — 1.0.3 licensing update
+# QA — 1.0.4 MIT licensing update
+
+## Current version
+
+- Based on the 1.0.3 adoption source, consistent with the public repository license and version observed on 21 December 2026.
+- Changes the original application license to standard MIT, updates bilingual documents, version metadata and license-packaging tests. The Spanish translation is informational.
+- Python 3.12.16 and Pillow 13.0.0: 81 automated tests collected, 72 passed, 9 Qt GUI tests skipped because PySide6 is unavailable locally.
+- Python source and PyInstaller spec syntax parsed successfully. The original conversion logic, user interface and artwork, dependency pins, build configuration and independent Qt license files are unchanged.
+- The packaging fixture verifies that LICENSE, the Spanish translation and notices are included and that the ZIP checksum is correct.
+- The v1.0.4 Windows executable has not been built here. Complete the Windows build, audit, smoke test, clean-PC and DPI checks, source/notice and dependency review, and asset checksum verification before publication.
+- Prior Windows builds and CI runs are historical results, not proof that 1.0.4 passes on Windows.
+
+## Historical QA — 1.0.3
 
 ## Scope and checks executed
 
